@@ -1,7 +1,7 @@
 import json,html
 D=json.load(open('data.json'));E=html.escape
 def fmt(t):t=int(t);return f"{t//60}:{t%60:02d}"
-V=[("0","現状","左84pxを時刻だけが占有","時刻は左カラム固定（今の画面）"),
+V=[("0","現状（比較用）","左84pxを時刻だけが占有","時刻は左カラム固定（今の画面）"),
 ("1","見出しに同居","時刻を見出しの頭に小さく置く","時刻が見出しの行頭に。縦の場所は増えない"),
 ("2","上のチップ","見出しの上に小さな時刻チップ","▶ 0:30 の丸チップ＋章番号。本文は全幅"),
 ("3","見出し下に1行","「1/9・▶0:30」を見出し下に統合","章番号と時刻を1行にまとめ、淡く小さく"),
@@ -25,7 +25,7 @@ def frame(k):
         body=''.join(f'<div class="cp"><div class="ph"><button class="pp">＋ポピ</button></div><p>{E(p)}</p></div>' for p in c['paras'])
         s.append(f'<section class="c{now}">{head.replace("BODY",body)}</section>')
     return f'<div class="ph-frame v{k}">{"".join(s)}</div>'
-cards=''.join(f'''<article><div class="hd"><b>{n if n!="0" else "現状"}</b><div><h2>{E(nm)}</h2><p>{E(one)}</p></div></div>
+cards=''.join(f'''<article><div class="hd"><b>{n if n!="0" else "今"}</b><div><h2>{E(nm)}</h2><p>{E(one)}</p></div></div>
 <div class="bw">本文の幅 <strong data-w></strong><span data-d></span></div>{frame(n)}<p class="ds">{E(det)}</p></article>''' for n,nm,one,det in V)
 T="公開待ちコックピット 章立ての時刻表示5案"
 page=f'''<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
